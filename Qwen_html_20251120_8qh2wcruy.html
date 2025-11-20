@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MonCloud Photo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- En-tête -->
+  <header>
+    <h1>MonCloud Photo</h1>
+    <div class="upload-btn">
+      <label for="file-upload">➕ Ajouter des photos</label>
+      <input type="file" id="file-upload" multiple accept="image/*" />
+    </div>
+  </header>
+
+  <!-- Zone de prévisualisation -->
+  <div id="preview" class="gallery"></div>
+
+  <!-- Pied de page -->
+  <footer>
+    <p>&copy; 2025 MonCloud Photo – Vos images, en toute sécurité.</p>
+  </footer>
+
+  <script>
+    // Afficher les miniatures localement (sans upload réel)
+    document.getElementById('file-upload').addEventListener('change', function(e) {
+      const preview = document.getElementById('preview');
+      const files = e.target.files;
+
+      for (let file of files) {
+        if (!file.type.startsWith('image/')) continue;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = document.createElement('img');
+          img.src = event.target.result;
+          img.alt = file.name;
+          preview.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  </script>
+
+</body>
+</html>
